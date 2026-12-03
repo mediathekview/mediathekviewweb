@@ -100,6 +100,20 @@
     });
   }
 
+  function watchPartyUrl(url: string): string {
+    const params = new URLSearchParams({ title: entry.title, ref: 'mvw' });
+    return `https://brie.fi/ng/_watchparty?${params}#watch=${encodeURIComponent(url)}`;
+  }
+
+  function trackWatchParty(quality: VideoQuality) {
+    trackEvent('Start Watch Party', {
+      channel: entry.channel,
+      topic: entry.topic,
+      title: entry.title,
+      quality,
+    });
+  }
+
   async function cast(event: MouseEvent, url: string) {
     event.stopPropagation();
 
@@ -204,6 +218,11 @@
                 {/if}
               </a>
             </td>
+            <td>
+              <a href={watchPartyUrl(url)} target="_blank" rel="noopener noreferrer" class="action-btn" title={`Watch Party mit ${q.name} starten`} onclick={() => trackWatchParty(q.name)}>
+                <Icon icon="people-fill" />
+              </a>
+            </td>
             {#if showCastButton}
               <td>
                 <button class="action-btn" title={`${q.name} auf Chromecast abspielen`} onpointerdown={recordPointerDown} onclick={(e) => cast(e, url)}>
@@ -243,6 +262,7 @@
               {/if}
             </a>
           </td>
+          <td></td>
           {#if showCastButton}<td></td>{/if}
         </tr>
       {/if}
@@ -252,6 +272,7 @@
     <span><Icon icon="play-fill" /> Abspielen</span>
     <span><Icon icon="download" /> Download <span class="cursor-help" title="Zum Herunterladen je nach Browser 'Rechtsklick → Speichern unter...' nötig."><Icon icon="info-circle" /></span></span>
     <span><Icon icon="link-45deg" /> URL kopieren</span>
+    <span><Icon icon="people-fill" /> Watch Party</span>
     {#if showCastButton}<span><Icon icon="cast" /> Chromecast</span>{/if}
   </div>
 {/if}
